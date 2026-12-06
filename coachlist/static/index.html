@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Manage bookings, payments and boarding for your supporter coach trips.">
+  <title>CoachList · Trip desk</title>
+  <link rel="stylesheet" href="/static/desk.css">
+  <script type="module" src="/static/desk.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to trip desk</a>
+  <header class="topbar">
+    <div class="shell masthead">
+      <a class="wordmark" href="/" aria-label="CoachList home"><span class="brand-mark" aria-hidden="true"><span></span></span>Coach<span class="brand-tail">List</span></a>
+      <span class="top-divider" aria-hidden="true"></span>
+      <label class="trip-picker"><span class="visually-hidden">Select trip</span><select id="trip-picker" disabled><option>Your trips</option></select></label>
+      <button class="button quiet" id="new-trip" type="button"><span aria-hidden="true">＋</span> New trip</button>
+    </div>
+  </header>
+  <main class="shell workspace" id="main" tabindex="-1">
+    <div class="notice error" id="page-error" role="alert" hidden></div>
+    <div id="desk" aria-busy="true"><p class="loading">Loading trip desk…</p></div>
+  </main>
+  <footer class="shell footer"><span>CoachList</span><a href="/docs">API documentation <span aria-hidden="true">↗</span></a></footer>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="dialog-head"><h2 id="modal-title"></h2><button class="icon-button" type="button" id="close-modal" aria-label="Close dialog">×</button></div>
+    <form id="modal-form"><div id="modal-body"></div><div class="form-error" id="form-error" role="alert" hidden></div><div class="dialog-actions"><button type="button" class="button quiet" id="dismiss-modal">Cancel</button><button class="button primary" id="submit-modal" type="submit">Save</button></div></form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

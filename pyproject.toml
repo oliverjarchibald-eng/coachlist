@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coachlist"
+version = "0.1.0"
+description = "A local-first booking desk for supporter coach trips"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115,<1", "pydantic>=2.7,<3", "uvicorn>=0.30,<1", "tzdata>=2024.1"]
+
+[project.optional-dependencies]
+test = ["httpx>=0.27,<1"]
+
+[project.scripts]
+coachlist = "coachlist.cli:main"
+
+[tool.setuptools.package-data]
+coachlist = ["schema.sql", "static/*"]
+
+[tool.setuptools.packages.find]
+include = ["coachlist*"]
